@@ -1,8 +1,8 @@
-<img src="assets/director-banner.svg" alt="Meshal Alawein, AI Researcher and Computational Scientist. A pixel-art Director in a black hoodie walks along a Riyadh street and gives a check." width="100%">
+<img src="assets/director-banner.svg" alt="Meshal Alawein, AI Systems Engineer &amp; Computational Scientist. A pixel-art Director in a black hoodie walks along a Riyadh street and gives a check." width="100%">
 
-# AI Researcher and Computational Scientist
+# AI Systems Engineer & Computational Scientist
 
-I build evaluation systems for AI agents and simulation models for materials and devices. Ph.D. in EECS, UC Berkeley.
+I build autonomous AI agents, automation, and agentic coding tools, and the checks that keep them dependable. I also write simulation software for materials and devices. Ph.D. in EECS, UC Berkeley.
 
 ![Focus area: AI systems](assets/label-ai-systems.svg)
 ![Focus area: scientific computing](assets/label-scientific-computing.svg)

@@ -10,7 +10,7 @@ from contextlib import redirect_stdout
 from glob import has_magic
 from pathlib import Path
 from unittest.mock import patch
-from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -147,40 +147,24 @@ class TestInventory(unittest.TestCase):
         with self.subTest("profile links"):
             self.assertEqual(
                 [ref.alt for ref in readme_refs(text) if ref.kind == "link"],
-                ["Siftgrain Cite", "Siftgrain Audit", "Siftgrain State", "CHSH Lab", "Google Scholar", "Work and contact"],
+                ["Work and contact", "Google Scholar"],
             )
 
-    def test_tools_line_names_all_five_tools(self):
+    def test_stack_labels_use_the_same_visible_and_accessible_names(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertEqual(
-            [line for line in text.splitlines() if line.startswith("Tools:")],
-            ["Tools: Python, PyTorch, GPU workflows (CUDA/CuPy), Slurm, and Docker."],
-        )
-        self.assertFalse(any(
-            "stack-" in ref.target for ref in readme_refs(text)
-            if ref.kind == "image"
-        ))
-
-    def test_each_suite_link_has_a_description(self):
-        text = (ROOT / "README.md").read_text(encoding="utf-8")
-        suite_paths = {
-            "/alawein/siftgrain-cite",
-            "/alawein/siftgrain-audit",
-            "/alawein/siftgrain-state",
-        }
-        refs = [
+        stack_labels = [
             ref for ref in readme_refs(text)
-            if ref.kind == "link" and urlsplit(ref.target).path in suite_paths
+            if ref.target.startswith("assets/label-") and not ref.alt.startswith("Focus area:")
         ]
-        self.assertCountEqual([urlsplit(ref.target).path for ref in refs], suite_paths)
-        lines = text.splitlines()
-        for ref in refs:
-            _, separator, description = lines[ref.line - 1].partition(
-                f"]({ref.target}): "
-            )
-            self.assertTrue(separator, f"{ref.alt} line has no description")
-            self.assertGreaterEqual(len(description.split()), 6, ref.alt)
-            self.assertTrue(description.endswith("."), ref.alt)
+        for ref in stack_labels:
+            with self.subTest(asset=ref.target):
+                label = ElementTree.parse(ROOT / ref.target).getroot()
+                self.assertEqual(label.get("aria-label"), ref.alt)
+                self.assertEqual(label.findtext("{http://www.w3.org/2000/svg}text"), ref.alt)
+
+    def test_profile_omits_siftgrain(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("siftgrain", text.casefold())
 
     def test_readme_link_inventory_is_pinned(self):
         refs = readme_refs((ROOT / "README.md").read_text(encoding="utf-8"))
@@ -190,18 +174,24 @@ class TestInventory(unittest.TestCase):
             "assets/label-ai-systems.svg",
             "assets/label-scientific-computing.svg",
             "assets/label-research-software.svg",
+            "assets/label-python.svg",
+            "assets/label-pytorch.svg",
+            "assets/label-gpu-workflows.svg",
+            "assets/label-slurm.svg",
+            "assets/label-docker.svg",
         ])
         self.assertEqual(
             [ref.alt for ref in refs if ref.target.startswith("assets/label-")],
             ["Focus area: AI systems", "Focus area: scientific computing",
-             "Focus area: research software"],
+             "Focus area: research software", "Python", "PyTorch",
+             "GPU workflows (CUDA/CuPy)", "Slurm", "Docker"],
         )
-        self.assertEqual(sum(ref.kind == "link" for ref in refs), 6)
+        self.assertEqual(sum(ref.kind == "link" for ref in refs), 2)
         pairs = sorted((ref.kind, ref.target) for ref in refs)
         inventory = "\n".join(f"{kind}\t{target}" for kind, target in pairs)
         self.assertEqual(
             hashlib.sha256(inventory.encode("utf-8")).hexdigest(),
-            "304338e9e59df51a3f2b7c291086cde0491d5830c39d5e3ca4ad6a26b546fc4e",
+            "ac8fbd60a733074c01cfc01d71cda9789bf2f42f50c7b18705fa2274054f75a6",
             inventory,
         )
 

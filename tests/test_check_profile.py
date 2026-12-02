@@ -137,7 +137,7 @@ class TestInventory(unittest.TestCase):
         with self.subTest("headline"):
             self.assertEqual(
                 [line for line in text.splitlines() if line.startswith("# ")],
-                ["# AI Researcher and Computational Scientist"],
+                ["# AI Systems Engineer & Computational Scientist"],
             )
         with self.subTest("no journal names"):
             for journal in ("Physical Review", "IEEE"):
@@ -412,7 +412,7 @@ class TestBrand(unittest.TestCase):
     def test_banner_bytes_are_approved(self):
         self.assertEqual(
             hashlib.sha256((ROOT / "assets" / "director-banner.svg").read_bytes()).hexdigest(),
-            "1feca5e698573a84db021f6af1531a194885ca219b342be29ba87e3e84540070",
+            "95bb1ad4f92a2757d457160608410100697ab1d2d588d1cc2dbac29d6da869d5",
         )
 
 

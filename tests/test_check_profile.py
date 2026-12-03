@@ -292,6 +292,64 @@ class TestAssets(unittest.TestCase):
 
 
 class TestMain(unittest.TestCase):
+    def test_private_workstation_paths_are_reported_without_values(self):
+        root = make_root(self)
+        (root / "README.md").write_text(
+            "Profile\n"
+            "`C:\\Users\\example\\workspace`\n"
+            "<!-- /home/example/workspace -->\n"
+            "![](file:///Volumes/example/mark.svg)\n"
+            "`\\\\example-share\\workspace`\n"
+            "[Approved](https://example.org/Users/guide)\n",
+            encoding="utf-8",
+        )
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(check_profile.main(["--root", str(root)]), 1)
+        self.assertEqual(output.getvalue(), "".join(
+            f"README.md:{line} private workstation path\n" for line in range(2, 6)
+        ))
+
+    def test_internal_catalog_reference_in_readme_is_reported(self):
+        root = make_root(self)
+        (root / "README.md").write_text(
+            "Profile\n[Inventory](profiles/repos.json)\n", encoding="utf-8",
+        )
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(check_profile.main(["--root", str(root)]), 1)
+        self.assertEqual(output.getvalue(), "README.md:2 internal repository catalog\n")
+
+    def test_copied_workspace_catalog_with_relative_paths_is_reported(self):
+        root = make_root(self)
+        (root / "README.md").write_text(
+            "Profile\n\n<!-- repo-registry: generated below -->\n"
+            "| Checkout |\n| --- |\n| example/project |\n",
+            encoding="utf-8",
+        )
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(check_profile.main(["--root", str(root)]), 1)
+        self.assertEqual(output.getvalue(), "README.md:3 internal repository catalog\n")
+
+    def test_development_catalog_check_includes_tracked_and_unignored_files(self):
+        root = make_root(self)
+        (root / "README.md").write_text("Profile\n", encoding="utf-8")
+        subprocess.run(["git", "init", "--quiet", str(root)], check=True)
+        path = root / "copied" / "Profiles" / "Repos.JSON"
+        path.parent.mkdir(parents=True)
+        path.write_text("{}", encoding="utf-8")
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(check_profile.main(["--root", str(root)]), 1)
+        (root / ".gitignore").write_text("copied/\n", encoding="utf-8")
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(check_profile.main(["--root", str(root)]), 0)
+        subprocess.run(["git", "add", "-f", "--", "copied"], cwd=root, check=True)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(check_profile.main(["--root", str(root)]), 1)
+        self.assertEqual(output.getvalue(), "Profile contains an internal repository catalog file\n")
+
     def test_main_returns_1_on_orphan(self):
         root = make_root(self)
         (root / "README.md").write_text("Profile\n", encoding="utf-8")

@@ -34,6 +34,7 @@ Install `just`, Node.js 22 or newer, and lychee 0.24.2 before running local chec
 ## Rules
 
 - Preserve the approved README copy, opening picture, and banner unless the owner asks for a specific change.
+- Keep private workstation paths and internal repository catalogs out of the public profile.
 - Do not invent claims, titles, experience, prices, availability, or artwork.
 - Do not add a license. This repository has no license by design.
 - Do not weaken `.markdownlint-cli2.yaml`, `.lycheeignore`, or required CI checks to make a change pass.

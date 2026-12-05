@@ -2,7 +2,7 @@
 
 # AI Systems Engineer & Computational Scientist
 
-I build autonomous AI agents, automation, and agentic coding tools, and the checks that keep them dependable. I also write simulation software for materials and devices. Ph.D. in EECS, UC Berkeley.
+I build AI for science and engineering, including research agents, developer tools, and scientific software. At an AI agent startup, I architected and implemented the evaluation pipeline for autonomous GUI agents, benchmarked models, and calibrated an LLM judge against human-labeled traces. My research at UC Berkeley, Berkeley Lab, and KAUST included density functional theory and molecular dynamics for strained two-dimensional materials, as well as spintronic device modeling. I hold a Ph.D. in EECS from UC Berkeley.
 
 ![Focus area: AI systems](assets/label-ai-systems.svg)
 ![Focus area: scientific computing](assets/label-scientific-computing.svg)

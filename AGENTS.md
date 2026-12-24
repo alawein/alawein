@@ -40,7 +40,7 @@ Install `just`, Node.js 22 or newer, and lychee 0.24.2 before running local chec
 - Do not weaken `.markdownlint-cli2.yaml`, `.lycheeignore`, or required CI checks to make a change pass.
 - Keep credentials out of files and output. Do not read or change `.env` files or secrets.
 - Keep one source of truth for agent rules here; `CLAUDE.md` only imports this file.
-- Get the owner's authorization before commits, pushes, pull requests, settings changes, or publication. Only the owner merges.
+- The owner's standing autonomous-delivery direction permits routine README, link, test and documentation edits through commit, push, pull request, review and squash merge after exact-head required CI and native GitHub rules pass. Public profile settings, artwork changes, security rules, credentials and out-of-scope publication still need specific owner approval. Never bypass a live branch-protection rule.
 
 ## Verify
 

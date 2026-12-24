@@ -2,7 +2,7 @@
 
 # AI Systems Engineer & Computational Scientist
 
-I work at the intersection of AI and science: evaluation and benchmarking of AI models, and simulation of quantum materials and devices. At an AI startup, I architected the evaluation pipeline for autonomous GUI agents. My earlier research and engineering spanned quantum materials simulation at Berkeley Lab and UC Berkeley, and spintronic device design at KAUST. Ph.D. in EECS, UC Berkeley.
+I'm an AI scientist building AI that must get the science right: agents, evaluation systems, and physical simulations. At an AI startup, I architected the evaluation pipeline for autonomous GUI agents. My earlier research and engineering spanned quantum materials simulation at Berkeley Lab and UC Berkeley, and spintronic device design at KAUST. Ph.D. in EECS, UC Berkeley.
 
 ![Focus area: AI systems](assets/label-ai-systems.svg)
 ![Focus area: scientific computing](assets/label-scientific-computing.svg)
@@ -16,4 +16,4 @@ I work at the intersection of AI and science: evaluation and benchmarking of AI 
 
 Research in computational physics, spintronics, and 2D materials.
 
-[Work and contact](https://meshal.ai) · [Google Scholar](https://scholar.google.com/citations?user=IB_E6GQAAAAJ)
+[Selected projects](https://meshal.ai/projects) · [Open-source standards](https://github.com/alawein/.github) · [Services](https://meshal.ai/services) · [Google Scholar](https://scholar.google.com/citations?user=IB_E6GQAAAAJ)

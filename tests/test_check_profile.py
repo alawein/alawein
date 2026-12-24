@@ -139,6 +139,12 @@ class TestInventory(unittest.TestCase):
                 [line for line in text.splitlines() if line.startswith("# ")],
                 ["# AI Systems Engineer & Computational Scientist"],
             )
+        with self.subTest("current approved bio sentence"):
+            self.assertIn(
+                "I'm an AI scientist building AI that must get the science right: "
+                "agents, evaluation systems, and physical simulations.",
+                text,
+            )
         with self.subTest("no journal names"):
             for journal in ("Physical Review", "IEEE"):
                 self.assertNotIn(journal, text)
@@ -147,7 +153,7 @@ class TestInventory(unittest.TestCase):
         with self.subTest("profile links"):
             self.assertEqual(
                 [ref.alt for ref in readme_refs(text) if ref.kind == "link"],
-                ["Work and contact", "Google Scholar"],
+                ["Selected projects", "Open-source standards", "Services", "Google Scholar"],
             )
 
     def test_stack_labels_use_the_same_visible_and_accessible_names(self):
@@ -186,12 +192,12 @@ class TestInventory(unittest.TestCase):
              "Focus area: research software", "Python", "PyTorch",
              "GPU workflows (CUDA/CuPy)", "Slurm", "Docker"],
         )
-        self.assertEqual(sum(ref.kind == "link" for ref in refs), 2)
+        self.assertEqual(sum(ref.kind == "link" for ref in refs), 4)
         pairs = sorted((ref.kind, ref.target) for ref in refs)
         inventory = "\n".join(f"{kind}\t{target}" for kind, target in pairs)
         self.assertEqual(
             hashlib.sha256(inventory.encode("utf-8")).hexdigest(),
-            "ac8fbd60a733074c01cfc01d71cda9789bf2f42f50c7b18705fa2274054f75a6",
+            "8f85ca5cac60bc4ab50852918f73426575759a10b1694e94a915c052ec37e56e",
             inventory,
         )
 

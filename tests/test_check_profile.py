@@ -137,7 +137,7 @@ class TestInventory(unittest.TestCase):
         with self.subTest("headline"):
             self.assertEqual(
                 [line for line in text.splitlines() if line.startswith("# ")],
-                ["# AI Systems Engineer & Computational Scientist"],
+                ["# AI Scientist"],
             )
         with self.subTest("current approved bio sentence"):
             self.assertIn(
@@ -476,7 +476,7 @@ class TestBrand(unittest.TestCase):
     def test_banner_bytes_are_approved(self):
         self.assertEqual(
             hashlib.sha256((ROOT / "assets" / "director-banner.svg").read_bytes()).hexdigest(),
-            "95bb1ad4f92a2757d457160608410100697ab1d2d588d1cc2dbac29d6da869d5",
+            "f12e2c011945f8bdf74b262d4df0702e43ce2a0db675a097d6d0e40fab4e66e6",
         )
 
 

@@ -1,6 +1,6 @@
-<img src="assets/director-banner.svg" alt="Meshal Alawein, AI Systems Engineer &amp; Computational Scientist. A pixel-art Director in a black hoodie walks along a Riyadh street and gives a check." width="100%">
+<img src="assets/director-banner.svg" alt="Meshal Alawein, AI Scientist. A pixel-art Director in a black hoodie walks along a Riyadh street and gives a check." width="100%">
 
-# AI Systems Engineer & Computational Scientist
+# AI Scientist
 
 I'm an AI scientist building AI that must get the science right: agents, evaluation systems, and physical simulations. At an AI startup, I architected the evaluation pipeline for autonomous GUI agents. My earlier research and engineering spanned quantum materials simulation at Berkeley Lab and UC Berkeley, and spintronic device design at KAUST. Ph.D. in EECS, UC Berkeley.
 
